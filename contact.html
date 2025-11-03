@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  
+<script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  </head>
+  <body>
+    <!-- Sticky Buy Now + Customize Buttons (Animated Right Side) -->
+<div class="fixed right-4 top-[300px] flex flex-col items-end gap-3 z-50 animate-slide-in">
+
+  <!-- Blue Buy Now Button -->
+  <a href="#"
+     class="group flex items-center justify-center bg-blue-600 text-white font-semibold px-3 py-3 shadow-md hover:bg-blue-700 transition-all duration-300">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5 mr-2 group-hover:translate-x-1 transition-transform duration-300"
+         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 007 17h10m-5 4a1 1 0 100-2 1 1 0 000 2z" />
+    </svg>
+    Buy Now
+  </a>
+
+  <!-- White Customize Button -->
+  <a href="#"
+     class="group flex items-center justify-center bg-white text-black border border-gray-300 font-medium pl-[6px] pr-[6px] py-3 shadow-md transition-all duration-300 hover:text-blue-600 hover:border-blue-400 hover:bg-gray-50">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5 mr-2 text-gray-700 group-hover:text-blue-600 transition-colors duration-300"
+         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M16.862 4.487l1.687 1.687a2 2 0 010 2.828l-8.486 8.486a4 4 0 01-1.414.94l-3.058.764a.5.5 0 01-.606-.606l.764-3.058a4 4 0 01.94-1.414l8.486-8.486a2 2 0 012.828 0z" />
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M19 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6" />
+    </svg>
+    Customize
+  </a>
+
+</div>
+
+<!-- Slide-in Animation -->
+<style>
+@keyframes slideIn {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out forwards;
+}
+</style>
+
+<!-- Header -->
+<header class="flex justify-between items-center px-10 py-4 bg-white h-[70px] relative ">
+  <!-- Left: Logo -->
+  <div class="flex flex-col leading-tight">
+     <a href="index.html"> <span class="font-[800] text-[22px] text-gray-700 ml-[-17px]">Be Bold</span></a>
+    <span class="text-gray-300 text-[14px] tracking-wide ml-[-16px] mt-[-4px]">Beauty Store</span>
+  </div>
+
+  <!-- Middle: Navigation (hidden on mobile) -->
+  <nav class="hidden md:flex space-x-5 mt-[-13px]">
+    <a href="shop.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Shop All</a>
+    <a href="makeup.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Makeup</a>
+    <a href="skin-care.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Skin Care</a>
+    <a href="hair.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Hair Care</a>
+    <a href="about.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">About</a>
+    <a href="contact.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px]  border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Contact</a>
+  </nav>
+<!-- <-- Right: Icons -->
+<div class="flex items-center space-x-3 md:mr-[-14px] justify-end w-auto ">
+  <i data-lucide="user" class="w-5 h-5 text-black lg:block hidden sm:block "></i>
+  <a href="" class="text-black font-[800] text-[12px] lg:block hidden sm:block">$0.00</a>
+  <i data-lucide="shopping-bag" class="w-5 h-5 text-black lg:block sm:block  hidden"></i>
+
+  <!-- Mobile Menu Button -->
+  <button id="mobile-menu-button" class="md:hidden ml-2">
+    <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+</div>
+  <!-- Mobile Menu (hidden by default) -->
+  <nav id="mobile-menu" class="hidden absolute top-[70px] left-0 w-full bg-white flex flex-col items-center space-y-2 py-4 md:hidden">
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Shop All</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Makeup</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Skin Care</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Hair Care</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">About</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Contact</a>
+  </nav>
+
+
+
+</header>
+
+<!-- another section -->
+
+<div class = "w-[98%] h-auto mx-auto ">
+    <div class="w-[100%] sm:h-[250px]  md:w-[100%] sm:w-[100%] xl:w-[100%] lg:w-[100%] mx-auto xl:h-[400px] lg:h-[350px]  md:h-[250px] bg-cover bg-center bg-no-repeat"
+        style="
+          background-image: url('messages.jpg');
+        "
+      >
+    <!-- text div -->
+     <div class = " lg:ml-[240px] md:ml-[160px] pt-[150px] ml-[30px]  ">
+
+        <p class="text-white text-[10px] font-[400] mt-[10px] ml-[2px] uppercase ">Get in touch
+</p>
+<h1 class="text-[30px]  font-[400] tracking-wide  mt-[-12px] text-white  ['Georgia', 'serif'] md:text-[40px]   sm:text-[34px] sm:text-left lg:text-[48px]">Message us</h1>
+     </div>
+    
+    </div>
+</div>
+
+
+<!-- Contact Section -->
+<div class="w-[98%] mx-auto bg-white py-8">
+
+  <div class="grid lg:grid-cols-2 gap-8">
+
+    <!-- Left Div -->
+    <div class="flex flex-col justify-center h-full px-4 lg:px-0 lg:ml-[150px]">
+      <div class="lg:ml-20">
+        <h1 class="text-[35px] font-[400]">Contact Us</h1>
+        <p class="w-full lg:w-3/4 text-gray-800 font-light mt-4 leading-[1.2]">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut id leo tempor, congue justo at, lobortis orci.
+        </p>
+
+        <!-- Contact Info -->
+        <div class="flex items-start mt-6 group hover:text-[#D9B7B6]">
+          <i class="fa-solid fa-location-dot text-gray-700 text-[14px] mt-[8px] group-hover:text-[#D9B7B6]"></i>
+          <a href="#" class="ml-4 text-gray-700 group-hover:text-[#D9B7B6]">
+            123 Fifth Avenue, New York, NY 10160
+          </a>
+        </div>
+
+        <div class="flex items-start mt-4 group hover:text-[#D9B7B6]">
+          <i class="fa-solid fa-envelope text-gray-700 text-[12px] mt-[9px] group-hover:text-[#D9B7B6]"></i>
+          <a href="mailto:contact@info.com" class="ml-4 text-gray-700 group-hover:text-[#D9B7B6]">
+            contact@info.com
+          </a>
+        </div>
+
+        <div class="flex items-start mt-4 group hover:text-[#D9B7B6]">
+          <i class="fa-solid fa-phone text-gray-700 text-[12px] mt-[8px] group-hover:text-[#D9B7B6]"></i>
+          <a href="tel:933475659787" class="ml-4 text-gray-700 group-hover:text-[#D9B7B6]">
+            9-334-7565-9787
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Div -->
+    <div class="w-[100%] h-[540px] bg-[#F6EDF0] lg:mt-[-20px]">
+      <div class="w-[80%] max-w-md ml-[50px] mt-14 p-4">
+
+        <!-- Name -->
+        <label class="block text-gray-700 mb-2 font-[500]">
+          Name <span class="text-red-500">*</span>
+        </label>
+     
+        <!-- First and Last Inline Inputs -->
+        <div class="flex gap-4 mt-4">
+          <div class="flex-1 flex flex-col">
+            <input 
+              type="text" 
+              id="first" 
+              placeholder=""
+              class="w-full py-2 focus:outline-none"
+            >
+            <label class="text-gray-600 font-light mt-1">First</label>
+          </div>
+          <div class="">
+            <input 
+              type="text" 
+              id="last" 
+              placeholder=""
+              class="w-full py-2 focus:outline-none"
+            >
+            <label class="text-gray-600 font-light mt-1">Last</label>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <label class=" text-gray-700 mb-2 mt-4 font-[500]">
+          Email <span class="text-red-500">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="email" 
+          placeholder=""
+          class="w-full py-2 focus:outline-none"
+        >
+
+        <!-- Message -->
+        <label class="block text-gray-700 mb-2 mt-4 font-[500]">
+          Message <span class="text-red-500">*</span>
+        </label>
+        <input 
+          type="text" 
+          id="message" 
+          placeholder=""
+          class="w-full h-[90px] bg-white py-2 focus:outline-none"
+        >
+
+        <!-- Send Button -->
+        <button class="bg-black text-white px-6 py-2 hover:bg-[#D4B2B1] mt-[10px]">
+          Send
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- another section -->
+ <div class = "w-[100%] h-[386px]">
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3475.9117446114!2d71.69608674999999!3d29.40213775!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x393b90948fac684d%3A0x6830f0f86fb06559!2sFaisal%20Colony%2C%20Bahawalpur!5e0!3m2!1sen!2s!4v1762007285579!5m2!1sen!2s" width="100%" height="370" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+ </div>
+
+<!-- main div -->
+<div class="w-full h-auto bg-[#F6EDF0] py-6 flex justify-center border-b-[0.1px] border-pink-200">
+
+  <!-- flex div -->
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 lg:gap-8 w-full max-w-6xl px-4">
+
+    <!-- child div 1 -->
+    <div class="w-full sm:w-[250px] md:w-[300px] text-center sm:text-left">
+      <p class="text-black font-semibold text-base sm:text-lg lg:ml-[-90px] w-[90%] ">Subscribe to our newsletter</p>
+    </div>
+
+    <!-- child div 2 (input + button container) -->
+    <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto mt-4 sm:mt-0 sm:ml-0 md:ml-6 lg:ml-30">
+
+      <!-- input -->
+       <div class = " w-[100%]   ">
+      <input 
+        type="text" 
+        placeholder="Your email address..." 
+        class="bg-white w-full sm:w-[250px] md:w-[300px] lg:w-[390px] border border-gray-300 px-3 py-2 rounded border-pink-100 focus:outline-none  "
+      />
+</div>
+      <!-- button -->
+      <button class="bg-black text-white px-4 py-2 rounded transition-colors duration-300 hover:bg-[#D4A6B6] w-full sm:w-[250px] md:w-[300px] lg:w-[100px]">
+        Subscribe
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- another div -->
+<div class = "w-[100%] h-auto bg-[#F6EDF0] border-b-[0.1px] border-pink-200 pb-[20px]">
+<!-- flex  -->
+<div class = "w-[80%] h-auto  mx-auto  ">
+<!-- child 1 -->
+
+<div class = "w-[20%] h-[50px]  lg:ml-[140px] lg:pt-[60px]">
+
+   <div class="flex flex-col leading-tight">
+      <span class="font-[800] text-[22px] text-gray-700 ml-[-17px] ">Be Bold</span>
+      <span class="text-gray-300 text-[14px] tracking-wide ml-[-16px] mt-[-4px]">Beauty Store</span>
+    </div>
+</div>
+
+<!-- flex 2 -->
+<div class = "w-[90%] mx-auto flex justify-end ">
+<!-- child 1 -->
+
+<div class = "w-[16%] h-auto lg:mt-[-30px]">
+
+  <a href="" class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Shop All</a>
+  <br>
+    <a href=""   class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Makeup</a>
+    <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Skin Care</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Hair Care</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">About</a>
+  <br>
+<a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Contact</a>
+</div>
+<!-- child 1 -->
+
+<div class = "w-[16%] h-[50px]  ">
+    <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Refund Policy</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Terms & Conditions</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">FAQ</a>
+  <br>
+<a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Privacy Policy</a>
+</div>
+
+<!-- child 1 -->
+
+<div class = "w-[16%] h-[50px]  lg:mt-[px]">
+<!-- main div for icon -->
+<div class = "w-[100%] flex gap-2 ">
+
+  <!-- face book icon -->
+<div> 
+      <!-- Facebook -->
+    <a href="https://www.facebook.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-facebook"></i>
+    </a> 
+  
+  </div>
+
+
+ 
+    <div> <!-- Instagram -->
+    <a href="https://www.instagram.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-instagram"></i>
+    </a>
+</div>
+<div>  <a href="https://www.twitter.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-twitter"></i>
+    </a></div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- last section  -->
+<div class = "w-[100%] h-[100px] bg-[#F6EDF0]">
+<div class = "lg:ml-[270px] pt-[40px] ">
+  <a href="" class = " text-[13px]">Copyright © 2025 Be Bold | Powered by Be Bold</a>
+</div>
+</div>
+
+    <script src="contact.js"></script>
+
+  </body>
+</html>

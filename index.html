@@ -1,0 +1,946 @@
+
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be Bold Beauty Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+</head>
+<!-- Sticky Buy Now + Customize Buttons (Animated Right Side) -->
+<div class="fixed right-4 top-[300px] flex flex-col items-end gap-3 z-50 animate-slide-in">
+
+  <!-- Blue Buy Now Button -->
+  <a href="#"
+     class="group flex items-center justify-center bg-blue-600 text-white font-semibold px-3 py-3 shadow-md hover:bg-blue-700 transition-all duration-300">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5 mr-2 group-hover:translate-x-1 transition-transform duration-300"
+         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 007 17h10m-5 4a1 1 0 100-2 1 1 0 000 2z" />
+    </svg>
+    Buy Now
+  </a>
+
+  <!-- White Customize Button -->
+  <a href="#"
+     class="group flex items-center justify-center bg-white text-black border border-gray-300 font-medium pl-[6px] pr-[6px] py-3 shadow-md transition-all duration-300 hover:text-blue-600 hover:border-blue-400 hover:bg-gray-50">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5 mr-2 text-gray-700 group-hover:text-blue-600 transition-colors duration-300"
+         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M16.862 4.487l1.687 1.687a2 2 0 010 2.828l-8.486 8.486a4 4 0 01-1.414.94l-3.058.764a.5.5 0 01-.606-.606l.764-3.058a4 4 0 01.94-1.414l8.486-8.486a2 2 0 012.828 0z" />
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M19 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6" />
+    </svg>
+    Customize
+  </a>
+
+</div>
+
+<!-- Slide-in Animation -->
+<style>
+@keyframes slideIn {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out forwards;
+}
+</style>
+
+
+
+
+<body class="bg-white">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center px-10 py-4 bg-white  h-[70px]">
+    
+    <!-- Left: Logo -->
+    <div class="flex flex-col leading-tight">
+     <a href="index.html"> <span class="font-[800] text-[22px] text-gray-700 ml-[-17px]">Be Bold</span></a>
+      <span class="text-gray-300 text-[14px] tracking-wide ml-[-16px] mt-[-4px]">Beauty Store</span>
+    </div>
+
+    <!-- Middle: Navigation -->
+    <nav class="flex space-x-5 mt-[-13px]">
+      <a href="shop.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Shop All</a>
+      <a href="makeup.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Makeup</a>
+      <a href="skin-care.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Skin Care</a>
+      <a href="hair.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Hair Care</a>
+      <a href="about.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">About</a>
+      <a href="#" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px]  border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Contact</a>
+    </nav>
+
+    <!-- Right: Icons -->
+    <div class="flex items-center space-x-3 mr-[-14px]">
+              <i data-lucide="user" class="w-5 h-5   text-black "></i>
+
+      <a href="" class = "text-black font-[800] text-[12px]">$0.00</a>
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-black font-[900]"></i>
+
+    </div>
+  </header>
+
+
+
+  <!-- hero section -->
+
+  <section 
+  class="w-[98%] h-[90vh] md:h-[90vh] relative bg-fixed bg-center bg-cover mx-auto overflow-hidden"
+  style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/hero.jpg');">
+
+    <!-- Optional overlay for better contrast -->
+    <div class=" h-full  ml-[220px]">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-center h-full">
+        
+        <div class="max-w-md text-left">
+          <p class="text-[10px] text-white uppercase tracking-widest mb-2 ">New in town</p>
+ <!-- Main Heading: thin + medium-large + balanced -->
+          <h1 class="text-white text-[13px] md:text-[46px] font-[400] mb-4 leading-tight capitalize">
+            The new beauty collection
+          </h1>
+
+
+          <p class="text-white text-base md:text-lg mb-6">
+            This new collection brings with it the most exciting lorem ipsum dolor sit amet.
+          </p>
+
+          <a href="#shop" 
+             class="inline-block bg-white text-black text-sm font-medium px-6 py-2  hover:bg-gray-100 transition duration-300">
+            Shop Now
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- slider -->
+
+<div class="bg-pink-500 flex justify-center items-center  ">
+
+  <!-- Main Container -->
+  <div class="relative w-full h-[40vh] flex flex-col justify-center bg-white overflow-hidden mt-[-30px]">
+    
+    <!-- Slider Track -->
+    <div id="slider-track" class="flex transition-transform duration-500 ease-in-out w-full mt-[30px]">
+
+      <!-- img slider 1 -->
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-[130px] flex justify-center items-center shadow-sm "> <img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-006.png" class="h-40 object-contain"></div>
+      </div>
+
+
+
+      <!-- img slider 2 -->
+
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-[130px] flex justify-center items-center shadow-sm "><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-008.png" class="h-40 object-contain"></div>
+      </div>
+
+
+      <!-- img slider 3 -->
+
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-[130px] flex justify-center items-center shadow-sm "><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-004.png" class="h-40 object-contain"></div>
+      </div>
+
+
+
+      <!-- img slider 4 -->
+
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-[130px] flex justify-center items-center shadow-sm "><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-007.png" class="h-40 object-contain"></div>
+      </div>
+
+
+      <!-- img slider 5 -->
+
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-[130px] flex justify-center items-center shadow-sm "><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-003.png" class="h-40 object-contain"></div>
+      </div>
+
+
+
+      <!-- img slider 6 -->
+
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-[130px] flex justify-center items-center shadow-sm "><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-002.png" class="h-40 object-contain"></div>
+      </div>
+
+
+      <!-- img slider 7 -->
+
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-[130px] flex justify-center items-center shadow-sm "><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-006.png" class="h-40 object-contain"></div>
+      </div>
+
+
+      <!-- img slider 8 -->
+
+
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-[130px] flex justify-center items-center shadow-sm "><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-008.png" class="h-40 object-contain"></div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div id="dots" class="flex justify-center mt-6 space-x-2">
+      <div class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer scale-110 transition-all duration-300 active-dot" data-slide="0"></div>
+      <div class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-slide="1"></div>
+      <div class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-slide="2"></div>
+      <div class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-slide="3"></div>
+    </div>
+  </div>
+
+</div>
+
+
+
+
+
+<!-- product section -->
+<div class="bg-[#FFFFFF]">
+  <section class="w-[100%] mx-auto text-center py-12 px-4  ">
+    <p class="text-gray-500 text-[10px] font-[500] uppercase">Popular Products</p>
+    <h2 class="text-4xl font-[400] tracking-wide mt-[-2px] mb-12">Trending Now</h2>
+
+    <div class="w-[100%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 ml-[10px]">
+
+      <!-- Product 1 -->
+       <div class = "w-[100%]  h-[600px]">
+      <div class="relative group h-[460px] w-[100%] bg-cover bg-center "
+        style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2023/11/product-04-a-246x300.jpg');">
+
+        <!-- full clickable area -->
+        <a href="innerpage1.html" class="absolute inset-0 z-0"></a>
+
+        <!-- SALE tag -->
+        <a href="#" class="absolute top-4 left-4 bg-white shadow text-gray-800 text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-gray-100 z-10">
+          SALE
+        </a>
+
+        <!-- Hover shopping icon -->
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+          <button class="bg-white text-black p-1.5 rounded-full shadow hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 24 24" class="w-4 h-4">
+              <path d="M6 7V6a6 6 0 0112 0v1h1.5A1.5 1.5 0 0121 8.5v12A1.5 1.5 0 0119.5 22h-15A1.5 1.5 0 013 20.5v-12A1.5 1.5 0 014.5 7H6zm2 0h8V6a4 4 0 00-8 0v1z"/>
+            </svg>
+          </button>
+        </div>
+
+         </div>
+
+         <!-- paragraph star -->
+<div class = "w-[100px] mt-[8px]">
+
+    <div class="flex space-x-1 text-black text-[10px] ">
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+  </div>
+<a href="" class = "text-[13px] ml-[-3px]">Product Name 1</a>
+
+<div class = "flex">
+<p class="line-through text-gray-500 text-[13px] font-[600]">
+  $5465  
+</p>
+
+<p class=" text-[13px] ml-[5px] font-[600]">$87584</p>
+
+</div>
+</div>
+
+      </div>
+
+      <!-- Product 2 -->
+       <div class = "w-[100%] h-[600px]  ml-[-10px]">
+      <div class="relative group h-[460px] w-[100%] bg-cover bg-center "
+        style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/product-14-a-246x300.jpg');">
+
+        <a href="innerpage2.html" class="absolute inset-0 z-0"></a>
+
+        <a href="#" class="absolute top-4 left-4 bg-white shadow text-gray-800 text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-gray-100 z-10">
+          SALE
+        </a>
+
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+          <button class="bg-white text-black p-1.5 rounded-full shadow hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 24 24" class="w-4 h-4">
+              <path d="M6 7V6a6 6 0 0112 0v1h1.5A1.5 1.5 0 0121 8.5v12A1.5 1.5 0 0119.5 22h-15A1.5 1.5 0 013 20.5v-12A1.5 1.5 0 014.5 7H6zm2 0h8V6a4 4 0 00-8 0v1z"/>
+            </svg>
+          </button>
+        </div>
+
+        
+      </div>
+
+
+      <!-- paragraph star -->
+      <div class = "w-[100px] mt-[8px]">
+
+    <div class="flex space-x-1 text-black text-[10px]">
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+  </div>
+<a href="" class = "text-[13px] ml-[-3px]">Product Name 1</a>
+
+<div class = "flex">
+<p class="line-through text-gray-500 text-[13px]  font-[600]">
+  $5465  
+</p>
+
+<p class=" text-[13px] ml-[5px] font-[600]">$87584</p>
+
+</div>
+</div>
+</div>
+      <!-- Product 3 -->
+              <div class = "w-[100%] h-[600px]  ml-[-19px]">
+
+      <div class="relative group h-[460px] w-[100%] bg-cover bg-center "
+        style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/product-09-a-246x300.jpg');">
+
+        <a href="innerpage3.html" class="absolute inset-0 z-0"></a>
+
+        <a href="#" class="absolute top-4 left-4 bg-white shadow text-gray-800 text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-gray-100 z-10">
+          SALE
+        </a>
+
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+          <button class="bg-white text-black p-1.5 rounded-full shadow hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 24 24" class="w-4 h-4">
+              <path d="M6 7V6a6 6 0 0112 0v1h1.5A1.5 1.5 0 0121 8.5v12A1.5 1.5 0 0119.5 22h-15A1.5 1.5 0 013 20.5v-12A1.5 1.5 0 014.5 7H6zm2 0h8V6a4 4 0 00-8 0v1z"/>
+            </svg>
+          </button>
+        </div>
+        
+      </div>
+            <!-- paragraph star -->
+      <div class = "w-[100px] mt-[8px]">
+
+    <div class="flex space-x-1 text-black text-[10px]">
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+  </div>
+<a href="" class = "text-[13px] ml-[-3px]">Product Name 1</a>
+
+<div class = "flex">
+<p class="line-through text-gray-500 text-[13px]  font-[600]">
+  $5465  
+</p>
+
+<p class=" text-[13px] ml-[5px] font-[600]">$87584</p>
+
+</div>
+</div>
+</div>
+      <!-- Product 4 -->
+              <div class = "w-[100%] h-[600px]  ml-[-26px]">
+
+      <div class="relative group h-[460px] w-[100%] bg-cover bg-center "
+        style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/product-10-a-246x300.jpg');">
+
+        <a href="innerpage4.html" class="absolute inset-0 z-0"></a>
+
+        <a href="#" class="absolute top-4 left-4 bg-white shadow text-gray-800 text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-gray-100 z-10">
+          SALE
+        </a>
+
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+          <button class="bg-white text-black p-1.5 rounded-full shadow hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 24 24" class="w-4 h-4">
+              <path d="M6 7V6a6 6 0 0112 0v1h1.5A1.5 1.5 0 0121 8.5v12A1.5 1.5 0 0119.5 22h-15A1.5 1.5 0 013 20.5v-12A1.5 1.5 0 014.5 7H6zm2 0h8V6a4 4 0 00-8 0v1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+            <!-- paragraph star -->
+      <div class = "w-[100px] mt-[8px]">
+
+    <div class="flex space-x-1 text-black text-[10px]">
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+  </div>
+<a href="" class = "text-[13px] ml-[-3px]">Product Name 1</a>
+
+<div class = "flex">
+<p class="line-through text-gray-500 text-[13px]  font-[600]">
+  $5465  
+</p>
+
+<p class=" text-[13px] ml-[5px] font-[600]">$87584</p>
+
+</div>
+</div>
+</div>
+
+    </div>
+  </section>
+  
+</div>
+
+
+
+
+
+<!-- product section -->
+<div class="bg-[#FFFFFF]">
+  <section class="w-[100%] mx-auto text-center py-12 px-4 mt-[-95px] ">
+    <p class="text-gray-500 text-[10px]">SHOP</p>
+    <h3 class="text-4xl font-[400] tracking-wide mt-[-3] mb-12">Best Selling</h3>
+
+    <div class="w-[100%] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 ml-[10px]">
+
+      <!-- Product 5 -->
+       <div class = "w-[100%]  h-[600px]">
+      <div class="relative group h-[460px] w-[100%] bg-cover bg-center "
+        style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2023/11/product-04-a-246x300.jpg');">
+
+        <!-- full clickable area -->
+        <a href="innerpage5.html" class="absolute inset-0 z-0"></a>
+
+        <!-- SALE tag -->
+        <a href="#" class="absolute top-4 left-4 bg-white shadow text-gray-800 text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-gray-100 z-10">
+          SALE
+        </a>
+
+        <!-- Hover shopping icon -->
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+          <button class="bg-white text-black p-1.5 rounded-full shadow hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 24 24" class="w-4 h-4">
+              <path d="M6 7V6a6 6 0 0112 0v1h1.5A1.5 1.5 0 0121 8.5v12A1.5 1.5 0 0119.5 22h-15A1.5 1.5 0 013 20.5v-12A1.5 1.5 0 014.5 7H6zm2 0h8V6a4 4 0 00-8 0v1z"/>
+            </svg>
+          </button>
+        </div>
+
+         </div>
+
+         <!-- paragraph star -->
+<div class = "w-[100px] mt-[8px]">
+
+    <div class="flex space-x-1 text-black text-[10px] ">
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+  </div>
+<a href="" class = "text-[13px] ml-[-3px]">Product Name 1</a>
+
+<div class = "flex">
+<p class="line-through text-gray-500 text-[13px]  font-[600]">
+  $5465  
+</p>
+
+<p class=" text-[13px] ml-[5px] font-[600]">$87584</p>
+
+</div>
+</div>
+
+      </div>
+
+      <!-- Product 6 -->
+       <div class = "w-[100%] h-[600px]  ml-[-10px]">
+      <div class="relative group h-[460px] w-[100%] bg-cover bg-center "
+        style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/product-14-a-246x300.jpg');">
+
+        <a href="innerpage6.html" class="absolute inset-0 z-0"></a>
+
+        <a href="#" class="absolute top-4 left-4 bg-white shadow text-gray-800 text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-gray-100 z-10">
+          SALE
+        </a>
+
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+          <button class="bg-white text-black p-1.5 rounded-full shadow hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 24 24" class="w-4 h-4">
+              <path d="M6 7V6a6 6 0 0112 0v1h1.5A1.5 1.5 0 0121 8.5v12A1.5 1.5 0 0119.5 22h-15A1.5 1.5 0 013 20.5v-12A1.5 1.5 0 014.5 7H6zm2 0h8V6a4 4 0 00-8 0v1z"/>
+            </svg>
+          </button>
+        </div>
+
+        
+      </div>
+
+
+      <!-- paragraph star -->
+      <div class = "w-[100px] mt-[8px]">
+
+    <div class="flex space-x-1 text-black text-[10px]">
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+  </div>
+<a href="" class = "text-[13px] ml-[-3px]">Product Name 1</a>
+
+<div class = "flex">
+<p class="line-through text-gray-500 text-[13px]  font-[600]">
+  $5465  
+</p>
+
+<p class=" text-[13px] ml-[5px] font-[600]">$87584</p>
+
+</div>
+</div>
+</div>
+      <!-- Product 7 -->
+              <div class = "w-[100%] h-[600px]  ml-[-19px]">
+
+      <div class="relative group h-[460px] w-[100%] bg-cover bg-center "
+        style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/product-09-a-246x300.jpg');">
+
+        <a href="innerpage7.html" class="absolute inset-0 z-0"></a>
+
+        <a href="#" class="absolute top-4 left-4 bg-white shadow text-gray-800 text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-gray-100 z-10">
+          SALE
+        </a>
+
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+          <button class="bg-white text-black p-1.5 rounded-full shadow hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 24 24" class="w-4 h-4">
+              <path d="M6 7V6a6 6 0 0112 0v1h1.5A1.5 1.5 0 0121 8.5v12A1.5 1.5 0 0119.5 22h-15A1.5 1.5 0 013 20.5v-12A1.5 1.5 0 014.5 7H6zm2 0h8V6a4 4 0 00-8 0v1z"/>
+            </svg>
+          </button>
+        </div>
+        
+      </div>
+            <!-- paragraph star -->
+      <div class = "w-[100px] mt-[8px]">
+
+    <div class="flex space-x-1 text-black text-[10px]">
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+  </div>
+<a href="" class = "text-[13px] ml-[-3px]">Product Name 1</a>
+
+<div class = "flex">
+<p class="line-through text-gray-500 text-[13px]  font-[600]">
+  $5465  
+</p>
+
+<p class=" text-[13px] ml-[5px] font-[600]">$87584</p>
+
+</div>
+</div>
+</div>
+      <!-- Product 8 -->
+              <div class = "w-[100%] h-[600px]  ml-[-26px]">
+
+      <div class="relative group h-[460px] w-[100%] bg-cover bg-center "
+        style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/product-10-a-246x300.jpg');">
+
+        <a href="innerpage4.html" class="absolute inset-0 z-0"></a>
+
+        <a href="#" class="absolute top-4 left-4 bg-white shadow text-gray-800 text-xs font-semibold px-2 py-0.5 rounded-md hover:bg-gray-100 z-10">
+          SALE
+        </a>
+
+        <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-10">
+          <button class="bg-white text-black p-1.5 rounded-full shadow hover:bg-gray-100">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
+              viewBox="0 0 24 24" class="w-4 h-4">
+              <path d="M6 7V6a6 6 0 0112 0v1h1.5A1.5 1.5 0 0121 8.5v12A1.5 1.5 0 0119.5 22h-15A1.5 1.5 0 013 20.5v-12A1.5 1.5 0 014.5 7H6zm2 0h8V6a4 4 0 00-8 0v1z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+            <!-- paragraph star -->
+      <div class = "w-[100px] mt-[8px]">
+
+    <div class="flex space-x-1 text-black text-[10px]">
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star "></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+    <i class="fa-regular fa-star"></i>
+  </div>
+<a href="" class = "text-[13px] ml-[-3px]">Product Name 1</a>
+
+<div class = "flex">
+<p class="line-through text-gray-500 text-[13px]  font-[600]">
+  $5465  
+</p>
+
+<p class=" text-[13px] ml-[5px] font-[600]">$87584</p>
+
+</div>
+</div>
+</div>
+
+    </div>
+  </section>
+  
+</div>
+
+
+<div class="flex justify-center items-center w-full py-10 ">
+  <!-- Child div -->
+  <div class="w-[97%] h-[700px] bg-cover bg-center  shadow-md mt-[-60px] relative bg-fixed"
+       style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/bg-03.jpg');">
+
+              <div class="max-w-md text-left w-[30%] ml-[260px]">
+          <p class="text-[10px] text-gray-200 uppercase tracking-widest mb-2 mt-[220px] ">New collection</p>
+ <!-- Main Heading: thin + medium-large + balanced -->
+          <h1 class="text-white text-[10px] md:text-[30px] font-[400] mb-4 leading-tight font-['Marcellus',serif]  ">
+The beauty collection <br>  that makes all the <br> difference!          </h1>
+
+
+          <p class="text-white text-[10px] md:text-[14px] mb-6">
+Aliquam vulputate, nunc vitae suscipit aliquet, libero arcu hendrerit sapien.
+
+          </p>
+
+          <a href="#shop" 
+             class="inline-block bg-white text-black text-sm font-medium px-6 py-2  hover:bg-gray-100 transition duration-300">
+            Shop Now
+          </a>
+        </div>
+  </div>
+
+  
+</div>
+
+
+
+
+  <!-- another section -->
+  <div class="bg-white w-full flex justify-center py-10 h-auto">
+
+    <!-- Inner container -->
+    <div class="flex flex-wrap justify-evenly w-[90%] max-w-6xl">
+
+      <!-- Left div -->
+      <div class="w-full sm:w-[80%] md:w-[45%] lg:w-[38%] h-auto mt-[20px] mb-10 md:mb-0">
+        <p class="text-[13px] text-gray-500 uppercase">Jane Oliver</p> 
+        <p class="text-[16px] sm:text-[20px] md:text-[26px] lg:text-[30px] mb-6 leading-tight italic">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus posuere...
+        </p>
+        <div class="w-[50px] h-[2px] bg-pink-500 mt-[-10px]"></div>
+      </div>
+
+      <!-- Right div -->
+      <div class="w-full sm:w-[80%] md:w-[50%] lg:w-[34%] h-auto flex flex-col justify-center items-start">
+
+        <!-- Testimonial 1 -->
+        <div class="mt-[40px] md:mt-[60px]">
+          <div class="flex text-yellow-500 text-[12px] mb-3">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-700 text-[14px] leading-tight mb-3">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus posuere tincidunt purus, eu consectetur eros sodales nec. Maecenas ac erat pretium, ultricies nibh quis, mattis massa.
+          </p>
+          <p class="text-[10px] text-gray-500 uppercase mb-[5px]">James Oliver</p> 
+          <div class="w-[60px] bg-yellow-500 h-[1px]"></div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="mt-[60px]">
+          <div class="flex text-yellow-500 text-[12px] mb-3">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-700 text-[14px] leading-tight mb-3">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus posuere tincidunt purus, eu consectetur eros sodales nec. Maecenas ac erat pretium, ultricies nibh quis, mattis massa.
+          </p>
+          <p class="text-[10px] text-gray-500 uppercase mb-[5px]">James Oliver</p> 
+          <div class="w-[60px] bg-yellow-500 h-[1px]"></div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="mt-[60px] mb-10">
+          <div class="flex text-yellow-500 text-[12px] mb-3">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <p class="text-gray-700 text-[14px] leading-tight mb-3">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus posuere tincidunt purus, eu consectetur eros sodales nec. Maecenas ac erat pretium, ultricies nibh quis, mattis massa.
+          </p>
+          <p class="text-[10px] text-gray-500 uppercase mb-[5px]">James Oliver</p> 
+          <div class="w-[60px] bg-yellow-500 h-[1px]"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <!-- Main container -->
+  <div class="flex flex-wrap w-full h-auto justify-center gap-4 px-4 py-8">
+
+    <!-- Left div -->
+    <div class="w-full sm:w-[90%] md:w-[48%] lg:w-[49%] bg-cover bg-center h-[550px] "
+         style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/bg-001.jpg');">
+
+      <!-- Inner text -->
+      <div class="w-[70%] sm:w-[55%] md:w-[45%] lg:w-[40%] text-left ml-[40px] sm:ml-[60px] md:ml-[80px] py-[80px] sm:py-[120px]">
+        <p class="text-[10px] text-gray-200 uppercase tracking-widest mb-2">new collections</p>
+        <h1 class="text-white text-[20px] md:text-[30px] lg:text-[35px] font-[400] mb-4 leading-tight font-['Marcellus',serif]">
+          Awesome Makeup Kit Gift Sets
+        </h1>
+        <p class="text-white text-[14px] md:text-[16px] lg:text-[18px] mb-6">
+          Find your unique style.
+        </p>
+        <a href="#shop"
+           class="inline-block bg-white text-black text-sm font-medium px-6 py-2 hover:bg-gray-100 transition duration-300">
+          Shop Now
+        </a>
+      </div>
+    </div>
+
+    <!-- Right div -->
+    <div class="w-full sm:w-[90%] md:w-[48%] lg:w-[49%] bg-cover bg-center h-[550px]"
+         style="background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/bg-02.jpg');">
+
+      <!-- Inner text -->
+      <div class="w-[70%] sm:w-[55%] md:w-[45%] lg:w-[40%] text-left ml-[40px] sm:ml-[60px] md:ml-[80px] py-[80px] sm:py-[120px]">
+        <p class="text-[10px] text-gray-200 uppercase tracking-widest mb-2">new collections</p>
+        <h1 class="text-white text-[20px] md:text-[30px] lg:text-[35px] font-[400] mb-4 leading-tight font-['Marcellus',serif]">
+          The Ultimate Skincare Regime
+        </h1>
+        <p class="text-white text-[14px] md:text-[16px] lg:text-[18px] mb-6">
+          Find your unique style.
+        </p>
+        <a href="#shop"
+           class="inline-block bg-white text-black text-sm font-medium px-6 py-2 hover:bg-gray-100 transition duration-300">
+          Shop Now
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+
+
+<!-- Another Section -->
+<div class="w-full h-auto  py-10">
+  <div class="flex flex-wrap justify-center gap-y-10 gap-x-6 w-[90%] mx-auto max-w-6xl">
+
+    <!-- Left Title -->
+    <div class="w-full md:w-[20%] flex justify-center md:justify-start">
+
+
+      <p class="text-[12px] sm:text-[11px] text-gray-500 uppercase  pb-1">
+      
+        Why Choose Us
+        
+      </p>
+
+    </div>
+
+    <!-- Feature 1 -->
+    <div class="w-full sm:w-[48%] md:w-[20%] flex items-start space-x-3">
+      <div class="w-[36px] h-[36px] bg-[#D7B3B5] rounded-full flex items-center justify-center hover:bg-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" class="w-9 h-6">
+          <path d="M3 13v5a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-5l-1.5-4.5A2 2 0 0016.6 7H7.4a2 2 0 00-1.9 1.5L4 13zm2.68-4l.72-2.16A1 1 0 017.4 6h9.2a1 1 0 01.96.84L19.32 9H5.68zM7 14.5A1.5 1.5 0 118.5 16 1.5 1.5 0 017 14.5zm10 0A1.5 1.5 0 1118.5 16 1.5 1.5 0 0117 14.5z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-black text-[16px] font-[500]">Fast Delivery</p>
+        <p class="text-[13px] text-gray-600 leading-snug">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis..
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="w-full sm:w-[48%] md:w-[20%] flex items-start space-x-3">
+      <div class="w-[36px] h-[36px] bg-[#D7B3B5] rounded-full flex items-center justify-center hover:bg-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5" class="w-9 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437m0 0L6.75 13.5h10.607a1.125 1.125 0 001.087-.835l1.482-5.928a.563.563 0 00-.547-.712H5.206m0 0L4.106 4.272A1.125 1.125 0 003.136 3.75H2.25m5.25 16.5a.75.75 0 100-1.5.75.75 0 000 1.5zm10.5 0a.75.75 0 100-1.5.75.75 0 000 1.5z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-black text-[16px] font-[500]">Free Shipping</p>
+        <p class="text-[13px] text-gray-600 leading-snug">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis..
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="w-full sm:w-[48%] md:w-[20%] flex items-start space-x-3 ">
+      <div class="w-[36px] h-[36px] bg-[#D7B3B5] rounded-full flex items-center justify-center hover:bg-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5" class="w-9 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-black text-[16px] font-[500]">Return Guarantee</p>
+        <p class="text-[13px] text-gray-600 leading-snug">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis..
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- main div -->
+<div class="w-full h-auto bg-[#F6EDF0] py-6 flex justify-center border-b-[0.1px] border-pink-200">
+
+  <!-- flex div -->
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 lg:gap-8 w-full max-w-6xl px-4">
+
+    <!-- child div 1 -->
+    <div class="w-full sm:w-[250px] md:w-[300px] text-center sm:text-left">
+      <p class="text-black font-semibold text-base sm:text-lg lg:ml-[-90px] w-[90%] ">Subscribe to our newsletter</p>
+    </div>
+
+    <!-- child div 2 (input + button container) -->
+    <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto mt-4 sm:mt-0 sm:ml-0 md:ml-6 lg:ml-30">
+
+      <!-- input -->
+       <div class = " w-[100%]   ">
+      <input 
+        type="text" 
+        placeholder="Your email address..." 
+        class="bg-white w-full sm:w-[250px] md:w-[300px] lg:w-[390px] border border-gray-300 px-3 py-2 rounded border-pink-100 focus:outline-none  "
+      />
+</div>
+      <!-- button -->
+      <button class="bg-black text-white px-4 py-2 rounded transition-colors duration-300 hover:bg-[#D4A6B6] w-full sm:w-[250px] md:w-[300px] lg:w-[100px]">
+        Subscribe
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- another div -->
+<div class = "w-[100%] h-auto bg-[#F6EDF0] border-b-[0.1px] border-pink-200 ">
+<!-- flex  -->
+<div class = "w-[80%] h-auto  mx-auto  ">
+<!-- child 1 -->
+
+<div class = "w-[20%] h-[50px]  lg:ml-[140px] lg:pt-[60px]">
+
+   <div class="flex flex-col leading-tight">
+      <span class="font-[800] text-[22px] text-gray-700 ml-[-17px] ">Be Bold</span>
+      <span class="text-gray-300 text-[14px] tracking-wide ml-[-16px] mt-[-4px]">Beauty Store</span>
+    </div>
+</div>
+
+<!-- flex 2 -->
+<div class = "w-[90%] mx-auto flex justify-end ">
+<!-- child 1 -->
+
+<div class = "w-[16%] h-auto lg:mt-[-30px]">
+
+  <a href="" class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Shop All</a>
+  <br>
+    <a href=""   class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Makeup</a>
+    <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Skin Care</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Hair Care</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">About</a>
+  <br>
+<a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Contact</a>
+</div>
+<!-- child 1 -->
+
+<div class = "w-[16%] h-[50px]  ">
+    <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Refund Policy</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Terms & Conditions</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">FAQ</a>
+  <br>
+<a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Privacy Policy</a>
+</div>
+
+<!-- child 1 -->
+
+<div class = "w-[16%] h-[50px]  lg:mt-[px]">
+<!-- main div for icon -->
+<div class = "w-[100%] flex gap-2 ">
+
+  <!-- face book icon -->
+<div> 
+      <!-- Facebook -->
+    <a href="https://www.facebook.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-facebook"></i>
+    </a> 
+  
+  </div>
+
+
+ 
+    <div> <!-- Instagram -->
+    <a href="https://www.instagram.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-instagram"></i>
+    </a>
+</div>
+<div>  <a href="https://www.twitter.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-twitter"></i>
+    </a></div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- last section  -->
+<div class = "w-[100%] h-[100px] bg-[#F6EDF0]">
+<div class = "lg:ml-[270px] pt-[40px] ">
+  <a href="" class = " text-[13px]">Copyright © 2025 Be Bold | Powered by Be Bold</a>
+</div>
+</div>
+
+
+   <script src="script.js"></script>
+</body>
+</html>
+
+</body>
+</html>

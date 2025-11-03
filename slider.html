@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Slider</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center min-h-screen">
+
+  <!-- Main Container -->
+  <div class="relative w-full h-[70vh] flex flex-col justify-center bg-gray-50 overflow-hidden">
+    
+    <!-- Slider Track -->
+    <div id="slider-track" class="flex transition-transform duration-500 ease-in-out w-full">
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-full flex justify-center items-center shadow-sm hover:-translate-y-1 transition-transform"> <img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-006.png" class="h-40 object-contain"></div>
+      </div>
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-full flex justify-center items-center shadow-sm hover:-translate-y-1 transition-transform"><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-008.png" class="h-40 object-contain"></div>
+      </div>
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-full flex justify-center items-center shadow-sm hover:-translate-y-1 transition-transform"><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-004.png" class="h-40 object-contain"></div>
+      </div>
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-full flex justify-center items-center shadow-sm hover:-translate-y-1 transition-transform"><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-007.png" class="h-40 object-contain"></div>
+      </div>
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-full flex justify-center items-center shadow-sm hover:-translate-y-1 transition-transform"><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-003.png" class="h-40 object-contain"></div>
+      </div>
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-full flex justify-center items-center shadow-sm hover:-translate-y-1 transition-transform"><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-002.png" class="h-40 object-contain"></div>
+      </div>
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-full flex justify-center items-center shadow-sm hover:-translate-y-1 transition-transform"><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-006.png" class="h-40 object-contain"></div>
+      </div>
+      <div class="flex-[0_0_20%] box-border p-2">
+        <div class="border border-pink-100 bg-white h-full flex justify-center items-center shadow-sm hover:-translate-y-1 transition-transform"><img src="https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/logo-008.png" class="h-40 object-contain"></div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div id="dots" class="flex justify-center mt-6 space-x-2">
+      <div class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer scale-110 transition-all duration-300 active-dot" data-slide="0"></div>
+      <div class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-slide="1"></div>
+      <div class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-slide="2"></div>
+      <div class="w-2 h-2 bg-gray-300 rounded-full cursor-pointer transition-all duration-300" data-slide="3"></div>
+    </div>
+  </div>
+
+  <script>
+    const track = document.getElementById("slider-track");
+    const dots = document.querySelectorAll("#dots div");
+    const slidesToShow = 5;
+    const totalSlides = document.querySelectorAll("#slider-track > div").length;
+    let currentIndex = 0;
+
+    function updateSlider() {
+      const offset = -(currentIndex * (100 / slidesToShow));
+      track.style.transform = `translateX(${offset}%)`;
+      updateDots();
+    }
+
+    function updateDots() {
+      dots.forEach((dot, i) => {
+        dot.classList.remove("bg-black", "scale-125");
+        dot.classList.add("bg-gray-300");
+        if (i === currentIndex) {
+          dot.classList.add("bg-black", "scale-125");
+        }
+      });
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        currentIndex = parseInt(dot.dataset.slide);
+        updateSlider();
+      });
+    });
+
+    updateSlider();
+  </script>
+</body>
+</html>

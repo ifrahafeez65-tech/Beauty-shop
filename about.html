@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  
+<script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  </head>
+  <body>
+
+    <!-- Sticky Buy Now + Customize Buttons (Animated Right Side) -->
+<div class="fixed right-4 top-[300px] flex flex-col items-end gap-3 z-50 animate-slide-in">
+
+  <!-- Blue Buy Now Button -->
+  <a href="#"
+     class="group flex items-center justify-center bg-blue-600 text-white font-semibold px-3 py-3 shadow-md hover:bg-blue-700 transition-all duration-300">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5 mr-2 group-hover:translate-x-1 transition-transform duration-300"
+         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13l-1.35 2.7A1 1 0 007 17h10m-5 4a1 1 0 100-2 1 1 0 000 2z" />
+    </svg>
+    Buy Now
+  </a>
+
+  <!-- White Customize Button -->
+  <a href="#"
+     class="group flex items-center justify-center bg-white text-black border border-gray-300 font-medium pl-[6px] pr-[6px] py-3 shadow-md transition-all duration-300 hover:text-blue-600 hover:border-blue-400 hover:bg-gray-50">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         class="h-5 w-5 mr-2 text-gray-700 group-hover:text-blue-600 transition-colors duration-300"
+         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M16.862 4.487l1.687 1.687a2 2 0 010 2.828l-8.486 8.486a4 4 0 01-1.414.94l-3.058.764a.5.5 0 01-.606-.606l.764-3.058a4 4 0 01.94-1.414l8.486-8.486a2 2 0 012.828 0z" />
+      <path stroke-linecap="round" stroke-linejoin="round"
+            d="M19 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h6" />
+    </svg>
+    Customize
+  </a>
+
+</div>
+
+<!-- Slide-in Animation -->
+<style>
+@keyframes slideIn {
+  0% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out forwards;
+}
+</style>
+
+<!-- Header -->
+<header class="flex justify-between items-center px-10 py-4 bg-white h-[70px] relative border-b-[1px] border-gray-300">
+  <!-- Left: Logo -->
+  <div class="flex flex-col leading-tight">
+     <a href="index.html"> <span class="font-[800] text-[22px] text-gray-700 ml-[-17px]">Be Bold</span></a>
+    <span class="text-gray-300 text-[14px] tracking-wide ml-[-16px] mt-[-4px]">Beauty Store</span>
+  </div>
+
+  <!-- Middle: Navigation (hidden on mobile) -->
+  <nav class="hidden md:flex space-x-5 mt-[-13px]">
+    <a href="shop.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Shop All</a>
+    <a href="makeup.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Makeup</a>
+    <a href="skin-care.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Skin Care</a>
+    <a href="hair.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Hair Care</a>
+    <a href="about.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px] border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">About</a>
+    <a href="contact.html" class="text-black text-[11px] font-[400] border-t-[1px] pt-[15px]  border-transparent hover:border-[#A78385] hover:text-[#A78385] transition-all duration-200 uppercase">Contact</a>
+  </nav>
+<!-- <-- Right: Icons -->
+<div class="flex items-center space-x-3 md:mr-[-14px] justify-end w-auto ">
+  <i data-lucide="user" class="w-5 h-5 text-black lg:block hidden sm:block "></i>
+  <a href="" class="text-black font-[800] text-[12px] lg:block hidden sm:block">$0.00</a>
+  <i data-lucide="shopping-bag" class="w-5 h-5 text-black lg:block sm:block  hidden"></i>
+
+  <!-- Mobile Menu Button -->
+  <button id="mobile-menu-button" class="md:hidden ml-2">
+    <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+</div>
+  <!-- Mobile Menu (hidden by default) -->
+  <nav id="mobile-menu" class="hidden absolute top-[70px] left-0 w-full bg-white flex flex-col items-center space-y-2 py-4 md:hidden">
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Shop All</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Makeup</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Skin Care</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Hair Care</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">About</a>
+    <a href="" class="text-black text-[12px] uppercase hover:text-[#A78385]">Contact</a>
+  </nav>
+
+
+
+</header>
+
+
+    <div class="w-[100%]">
+      <div
+        class="w-[98%] mx-auto h-[400px] bg-cover bg-center bg-no-repeat"
+        style="
+          background-image: url('https://websitedemos.net/be-bold-beauty-store-04/wp-content/uploads/sites/1117/2022/08/bg-05.jpg');
+        "
+      >
+        <div class="w-[70%] h-[100px]  mx-auto pt-[140px]">
+          <p class="text-white text-[14px] font-[400] mt-[10px] ml-[2px]">
+            A few words
+          </p>
+          <h1
+            class="text-[50px] font-[400] tracking-wide font-['Marcellus',serif] mt-[-12px] text-white"
+          >
+            About us
+          </h1>
+        </div>
+      </div>
+    </div>
+
+<!-- another section -->
+<div class="w-full  h-auto ">
+  <div class="w-[68%] h-auto mx-auto 
+              grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1  lg:grid-cols-2 lg:flex 
+              justify-between gap-6">
+
+    <!-- Left Text Div -->
+    <div class="w-full lg:w-[30%] h-auto lg:h-[100px] text-center lg:text-left">
+      <p class="text-[28px] sm:text-[32px] lg:text-[34px] text-[#000000] font-[Georgia,Times_New_Roman,Times,serif] font-normal tracking-normal leading-[1.0] mt-[30px] lg:mt-[50px]">
+        Lorem ipsum dolor sit <br />
+        amet, consectetur <br />
+        adipiscing elit.
+      </p>
+      <p class="text-black text-[12px] sm:text-[13px] font-[400] mt-[9px]">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+      </p>
+      <hr class="w-[40px] h-[1px] border-[#C7A3A5] mt-[18px] mx-auto lg:mx-0" />
+    </div>
+
+    <!-- Right Content Div -->
+    <div class="xl:h-[480px]  lg:w-[48%]  h-auto lg:h-[570px] bg-[#F6EDF0] text-center justify-center relative mt-[10px] lg:mt-[-24px] p-4">
+      <p class="text-[16px]  sm:text-[18px] lg:text-[18px] mx-auto w-[90%]  lg:w-[80%] text-left text-[#000000] font-[Georgia,Times_New_Roman,Times,serif] font-normal tracking-normal leading-[1.3] sm:mt-[10px] lg:mt-[50px]  md:mt-[20px] sm:w-[80%]">
+        Cras ut ultricies risus. Etiam ac malesuada lectus. Sed congue
+        nisi vitae lorem ullamcorper laoreet. In eget tellus mauris.
+        Phasellus id ligula.
+      </p>
+
+      <p class="text-left text-[13px] sm:text-[14px] w-[90%] sm:w-[80%] lg:w-[80%] mx-auto mt-[20px] leading-[1.6] text-gray-700  ">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed rhoncus eget enim eget tincidunt. In finibus nisi ex, eu interdum urna euismod sit amet. Morbi sollicitudin in magna sed tristique. Nulla pharetra sapien eros, sit amet bibendum nibh consectetur quis. Curabitur tortor dolor, fringilla eu fringilla id, dignissim in urna.
+      </p>
+
+      <p class="text-left text-[13px] sm:text-[14px] w-[90%] sm:w-[80%] lg:w-[80%] mx-auto mt-[20px] leading-[1.6] text-gray-700">
+        Morbi sollicitudin in magna sed tristique. Nulla pharetra sapien eros, sit amet bibendum nibh consectetur quis. Curabitur tortor dolor, fringilla eu fringilla i
+      </p>
+    </div>
+  </div>
+</div>
+
+
+    <!-- another sectiom -->
+
+    <div class = "w-[100%]  h-auto ">
+
+<div class = "w-[68%] h-auto mx-auto flex justify-center items-start"> 
+
+<div class="w-full h-[300px] sm:h-[400px] md:h-[500px] lg:h-[500px] bg-cover bg-center mt-[10px]" 
+     style="background-image: url('about1.jpg');">
+     
+
+     <div class = "w-[60%] h-[200px]  mx-auto lg:mt-[300px] text-center  sm:mt-[220px] md:mt-[260px] mt-[160px]">
+     <h1 class = "text-center pt-[30px] lg:text-[38px] text-white">About Our Products</h1>
+     <hr class = "w-[40px] h-[1px] border-white lg:ml-[200px]  md:ml-[140px] sm:ml-[120px] md:ml-[100px]  sm:text-[10px] ml-[90px]">
+     <p class = "lg:text-[18px] mt-[10px] leading-[1.3] font-[400] text-white  md:text-[13px] text-[10px] ">Proin at velit sed elit varius porttitor. Ut a suscipit quam, eu congue odio. Sed eget viverra est. Vivamus ut sodales neque. Sed vel dui et dolor placerat egestas id lacinia mauris</p>
+</div>
+</div>
+
+
+</div>
+
+    </div>
+<!-- another div -->
+<div class="w-full h-auto  mt-[20px]">
+  <div class="w-[90%] md:w-[85%] lg:w-[68%] h-auto mx-auto">
+    <!-- grid layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+      
+      <!-- Right Text Section -->
+      <div class="order-1 lg:order-2 h-auto lg:h-[560px] bg-[#F6EDF0] flex items-center mb-[10px] lg:mb-0">
+        <div class="w-[90%] sm:w-[80%] md:w-[75%] lg:w-[70%] mx-auto lg:ml-[100px] py-6 mt-[50px] lg:mt-[100px] ">
+          
+          <p class="text-[13px] lg:text-right text-gray-500 uppercase text-center">About me</p>
+          <h1 class="lg:text-right text-[28px] sm:text-[32px] md:text-[36px] text-black italic font-[400] text-center mt-1">
+            Hi, I'm Diana!
+          </h1>
+          <h1 class="lg:text-right text-[16px] md:text-[18px] font-serif text-gray-800 leading-[1.3] mt-[4px] text-center">
+            I'm a 32 years old women entrepreneur, living in Miami, Florida
+          </h1>
+          <hr class="w-[50px] h-[1px] border-[#C48FA3] lg:ml-auto mt-[8px]">
+
+          <div class="w-full text-gray-800 leading-relaxed text-[14px] text-center lg:text-right mt-[20px]">
+            <p>
+              Sed ut fringilla dolor. Morbi suscipit a nunc eu finibus. Nam rutrum mattis velit eget volutpat. 
+              Fusce egestas mi urna, id pulvinar ipsum dictum eget. Mauris in dolor velit. 
+              Vestibulum finibus felis non massa commodo molestie at id justo. 
+              Quisque sollicitudin elit sit amet facilisis euismod. Fusce at arcu sed.
+            </p>
+
+            <p class="mt-6">
+              Nam rutrum mattis velit eget volutpat. Fusce egestas mi urna, 
+              id pulvinar ipsum dictum eget.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Left Image Section (comes second on small screens) -->
+      <div class="order-2 lg:order-1 h-[300px] md:h-[400px] lg:h-[560px] bg-gray-500">
+        <div 
+          class="w-full h-full bg-cover bg-center"
+          style="background-image: url('crop.png');">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Another Section -->
+<div class="w-full h-auto  py-10">
+  <div class="flex flex-wrap justify-center gap-y-10 gap-x-6 w-[90%] mx-auto max-w-6xl">
+
+    <!-- Left Title -->
+    <div class="w-full md:w-[20%] flex justify-center md:justify-start">
+
+
+      <p class="text-[12px] sm:text-[11px] text-gray-500 uppercase  pb-1 lg:mt-[55px]">
+      
+        Why Choose Us
+        
+      </p>
+
+    </div>
+
+    <!-- Feature 1 -->
+    <div class="w-full sm:w-[48%] md:w-[20%] flex items-start space-x-3 mt-[10px] lg:pb-[50px] lg:mt-[50px]">
+      <div class="w-[36px] h-[36px] bg-[#D7B3B5] rounded-full flex items-center justify-center hover:bg-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="white" viewBox="0 0 24 24" class="w-9 h-5">
+          <path d="M3 13v5a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-5l-1.5-4.5A2 2 0 0016.6 7H7.4a2 2 0 00-1.9 1.5L4 13zm2.68-4l.72-2.16A1 1 0 017.4 6h9.2a1 1 0 01.96.84L19.32 9H5.68zM7 14.5A1.5 1.5 0 118.5 16 1.5 1.5 0 017 14.5zm10 0A1.5 1.5 0 1118.5 16 1.5 1.5 0 0117 14.5z"/>
+        </svg>
+      </div>
+      <div>
+        <p class="text-black text-[18px] font-[400]">Fast Delivery</p>
+        <p class="text-[13px] text-gray-600 leading-[1.3] mt-[4px]">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis..
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 2 -->
+    <div class="w-full sm:w-[48%] md:w-[20%] flex items-start space-x-3  lg:ml-[30px] lg:mt-[50px]">
+      <div class="w-[36px] h-[36px] bg-[#D7B3B5] rounded-full flex items-center justify-center hover:bg-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5" class="w-9 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437m0 0L6.75 13.5h10.607a1.125 1.125 0 001.087-.835l1.482-5.928a.563.563 0 00-.547-.712H5.206m0 0L4.106 4.272A1.125 1.125 0 003.136 3.75H2.25m5.25 16.5a.75.75 0 100-1.5.75.75 0 000 1.5zm10.5 0a.75.75 0 100-1.5.75.75 0 000 1.5z" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-black text-[18px] font-[400] ">Free Shipping</p>
+        <p class="text-[13px] text-gray-600 leading-[1.3] mt-[4px]">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis..
+        </p>
+      </div>
+    </div>
+
+    <!-- Feature 3 -->
+    <div class="w-full sm:w-[48%] md:w-[20%] flex items-start space-x-3 lg:mt-[50px] lg:ml-[20px]">
+      <div class="w-[36px] h-[36px] bg-[#D7B3B5] rounded-full flex items-center justify-center hover:bg-black transition">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1.5" class="w-9 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-black text-[18px] font-[400]">Return Guarantee</p>
+        <p class="text-[13px] text-gray-600 leading-[1.3] mt-[4px]">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis..
+        </p>
+      </div>
+    </div>
+
+  </div>
+</div>
+<!-- main div -->
+<div class="w-full h-auto bg-[#F6EDF0] py-6 flex justify-center border-b-[0.1px] border-pink-200">
+
+  <!-- flex div -->
+  <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 lg:gap-8 w-full max-w-6xl px-4">
+
+    <!-- child div 1 -->
+    <div class="w-full sm:w-[250px] md:w-[300px] text-center sm:text-left">
+      <p class="text-black font-semibold text-base sm:text-lg lg:ml-[-90px] w-[90%] ">Subscribe to our newsletter</p>
+    </div>
+
+    <!-- child div 2 (input + button container) -->
+    <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto mt-4 sm:mt-0 sm:ml-0 md:ml-6 lg:ml-30">
+
+      <!-- input -->
+       <div class = " w-[100%]   ">
+      <input 
+        type="text" 
+        placeholder="Your email address..." 
+        class="bg-white w-full sm:w-[250px] md:w-[300px] lg:w-[390px] border border-gray-300 px-3 py-2 rounded border-pink-100 focus:outline-none  "
+      />
+</div>
+      <!-- button -->
+      <button class="bg-black text-white px-4 py-2 rounded transition-colors duration-300 hover:bg-[#D4A6B6] w-full sm:w-[250px] md:w-[300px] lg:w-[100px]">
+        Subscribe
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- another div -->
+<div class = "w-[100%] h-auto bg-[#F6EDF0] border-b-[0.1px] border-pink-200 pb-[20px]">
+<!-- flex  -->
+<div class = "w-[80%] h-auto  mx-auto  ">
+<!-- child 1 -->
+
+<div class = "w-[20%] h-[50px]  lg:ml-[140px] lg:pt-[60px]">
+
+   <div class="flex flex-col leading-tight">
+      <span class="font-[800] text-[22px] text-gray-700 ml-[-17px] ">Be Bold</span>
+      <span class="text-gray-300 text-[14px] tracking-wide ml-[-16px] mt-[-4px]">Beauty Store</span>
+    </div>
+</div>
+
+<!-- flex 2 -->
+<div class = "w-[90%] mx-auto flex justify-end ">
+<!-- child 1 -->
+
+<div class = "w-[16%] h-auto lg:mt-[-30px]">
+
+  <a href="" class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Shop All</a>
+  <br>
+    <a href=""   class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Makeup</a>
+    <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Skin Care</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Hair Care</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">About</a>
+  <br>
+<a href=""  class = "lg:ml-[-90px] text-black text-[13px] font-[400]">Contact</a>
+</div>
+<!-- child 1 -->
+
+<div class = "w-[16%] h-[50px]  ">
+    <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Refund Policy</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Terms & Conditions</a>
+  <br>
+  <a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">FAQ</a>
+  <br>
+<a href=""  class = "lg:ml-[-90px]  text-black text-[13px] font-[400]">Privacy Policy</a>
+</div>
+
+<!-- child 1 -->
+
+<div class = "w-[16%] h-[50px]  lg:mt-[px]">
+<!-- main div for icon -->
+<div class = "w-[100%] flex gap-2 ">
+
+  <!-- face book icon -->
+<div> 
+      <!-- Facebook -->
+    <a href="https://www.facebook.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-facebook"></i>
+    </a> 
+  
+  </div>
+
+
+ 
+    <div> <!-- Instagram -->
+    <a href="https://www.instagram.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-instagram"></i>
+    </a>
+</div>
+<div>  <a href="https://www.twitter.com" target="_blank" class="text-black text-[14px] hover:text-gray-700">
+      <i class="fab fa-twitter"></i>
+    </a></div>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<!-- last section  -->
+<div class = "w-[100%] h-[100px] bg-[#F6EDF0]">
+<div class = "lg:ml-[270px] pt-[40px] ">
+  <a href="" class = " text-[13px]">Copyright © 2025 Be Bold | Powered by Be Bold</a>
+</div>
+</div>
+
+
+
+    <script src="about.js"></script>
+
+  </body>
+</html>
